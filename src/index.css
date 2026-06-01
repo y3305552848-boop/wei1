@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ────────────────────────────────── */
+:root {
+  --bg:         #FDFCF8;
+  --surface:    #F8F1E8;
+  --surface2:   #F2E8DC;
+  --border:     #E4D4C8;
+  --rose-soft:  #EDD4CB;
+  --rose:       #D4A9A0;
+  --rose-deep:  #9D6560;
+  --blue-mist:  #B5C8D8;
+  --text:       #2C2520;
+  --text-mid:   #6E6058;
+  --text-soft:  #A09088;
+  --font-display: 'Cormorant Galatia', Georgia, serif;
+  --font-serif:   'Noto Serif SC', serif;
+}
+
+/* ─── Base reset ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Paper grain overlay ──────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* ─── Typography utilities ─────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-serif   { font-family: var(--font-serif); }
+
+/* ─── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rose-soft); border-radius: 3px; }
+
+/* ─── Section divider ──────────────────────────────── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto 56px;
+  max-width: 280px;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-divider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  flex-shrink: 0;
+}
+
+/* ─── Card base ────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 24px rgba(160,112,106,0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 40px rgba(160,112,106,0.16);
+  transform: translateY(-3px);
+}
+
+/* ─── Section heading ──────────────────────────────── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+  max-width: 540px;
+}
+
+/* ─── Promise note ─────────────────────────────────── */
+.note-card {
+  background: #FEFAF5;
+  border: 1px solid #EAD9CA;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 2px 3px 12px rgba(160,112,106,0.08);
+  position: relative;
+}
+.note-card:hover {
+  box-shadow: 4px 6px 20px rgba(160,112,106,0.16);
+}
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose-soft), var(--rose));
+  border-radius: 12px 12px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.note-card.open::before { opacity: 1; }
+
+/* ─── Timeline ─────────────────────────────────────── */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--rose);
+  background: var(--bg);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+.timeline-dot.active {
+  background: var(--rose);
+  border-color: var(--rose-deep);
+  box-shadow: 0 0 0 4px var(--rose-soft);
+}
+
+/* ─── Letter modal ─────────────────────────────────── */
+.modal-paper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 80px rgba(44,37,32,0.22);
+  position: relative;
+  overflow: hidden;
+}
+.modal-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rose-soft), var(--rose), var(--rose-soft));
+}
+
+/* ─── Photo placeholder ────────────────────────────── */
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.photo-card:hover .photo-placeholder { transform: scale(1.04); }
+
+/* ─── Elegant link ─────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--rose-deep);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+}
+.btn-primary:hover {
+  background: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(160,112,106,0.3);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--rose-deep);
+  border: 1.5px solid var(--rose);
+  border-radius: 50px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+}
+.btn-outline:hover {
+  background: var(--rose-soft);
+  border-color: var(--rose-deep);
+  transform: translateY(-2px);
+}
+
+/* ─── Animated gradient BG ─────────────────────────── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 800px 600px at 60% 40%, rgba(212,169,160,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 400px at 20% 70%, rgba(181,200,216,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 400px 400px at 80% 80%, rgba(237,212,203,0.2) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* ─── Long letter ──────────────────────────────────── */
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 2.1;
+  color: var(--text-mid);
+}
+.letter-body p { margin-bottom: 1.6em; }
+.letter-signature {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--rose-deep);
+  margin-top: 2em;
+}
+
+/* ─── Responsive text ──────────────────────────────── */
+@media (max-width: 640px) {
+  .section-title { font-size: 1.3rem; }
+  .letter-body   { font-size: 0.95rem; }
+}
